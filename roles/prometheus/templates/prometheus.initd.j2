@@ -8,7 +8,7 @@ user={{ prometheus_system_user }}
 group={{ prometheus_system_group }}
 command_user=${user}:${group}
 
-export GOMAXPROCS={{ ansible_processor_vcpus|default(ansible_processor_count) }}
+export GOMAXPROCS={{ ansible_facts.processor_vcpus|default(ansible_facts.processor_count) }}
 {% if http_proxy is defined %}
 HTTP_PROXY={{ http_proxy }}
 {% if https_proxy is defined %}

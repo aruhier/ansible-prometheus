@@ -49,7 +49,7 @@
     state: started
   when:
     - not ansible_check_mode
-    - ansible_service_mgr == "systemd"
+    - ansible_facts.service_mgr == "systemd"
   tags:
     - node_exporter_run
 
@@ -61,4 +61,4 @@
     state: started
   tags:
     - node_exporter_run
-  when: ansible_service_mgr == "openrc"
+  when: ansible_facts.service_mgr == "openrc"
